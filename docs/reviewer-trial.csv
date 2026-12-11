@@ -1,0 +1,13 @@
+reviewer,order,case,mode,seconds,omissions,incorrect_confirmations,manual_corrections,notes
+R1,1,SYN-A,manual,,,,,
+R1,2,SYN-B,assisted,,,,,
+R1,3,SYN-C,manual,,,,,
+R1,4,SYN-D,assisted,,,,,
+R1,5,SYN-E,manual,,,,,
+R1,6,SYN-F,assisted,,,,,
+R2,1,SYN-F,manual,,,,,
+R2,2,SYN-E,assisted,,,,,
+R2,3,SYN-D,manual,,,,,
+R2,4,SYN-C,assisted,,,,,
+R2,5,SYN-B,manual,,,,,
+R2,6,SYN-A,assisted,,,,,
