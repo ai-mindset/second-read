@@ -1,0 +1,166 @@
+{
+  "schema": "screen-read-millie-feasibility/1",
+  "recordedAt": "2026-12-06T11:03:41.395572+00:00",
+  "scope": "Research and recommendation before implementation; no inference runtime integrated",
+  "host": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "kernel": "7.2.15-76070215-generic",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1160G7 @ 1.20GHz",
+    "logicalCpus": 8,
+    "osReportedRamBytes": 16476196864,
+    "targetInstalledRamGiB": 16,
+    "diskFreeBytes": 197565931520
+  },
+  "artifactAvailability": {
+    "userConfirmedNoRuntimeOrModels": true,
+    "runtimeExecutables": {
+      "llama-cli": null,
+      "llama-server": null,
+      "llama-bench": null,
+      "ollama": null
+    },
+    "huggingFaceCacheExists": false,
+    "ollamaModelCacheExists": false,
+    "repositoryModelsDirectoryExists": false
+  },
+  "observedProbes": [
+    {
+      "kind": "download",
+      "url": "https://raw.githubusercontent.com/llmsforall/millie-runtime/main/README.md",
+      "result": "failed",
+      "error": "URLError: [Errno -2] Name or service not known"
+    },
+    {
+      "kind": "nativeSandbox",
+      "command": [
+        "bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--ro-bind",
+        "/",
+        "/",
+        "--",
+        "/usr/bin/true"
+      ],
+      "result": "failed",
+      "error": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted",
+      "limitation": "A capability probe, not a sandbox validation or model execution"
+    }
+  ],
+  "paper": {
+    "url": "https://arxiv.org/html/2611.41874v2",
+    "revision": "v2",
+    "revised": "2026-12-02",
+    "measurementsArePublishedPhoneDecodeResults": true
+  },
+  "runtime": {
+    "url": "https://github.com/llmsforall/millie-runtime",
+    "reviewedRelease": "v0.2.0",
+    "releaseShortCommit": "5c50858",
+    "fullCommitVerified": false,
+    "localCopy": false
+  },
+  "benchmarks": [
+    {
+      "model": "Millie-35B-A3B-7GB",
+      "documentedNativeCpuCandidate": true,
+      "executionStatus": "not_run",
+      "runtimeRevision": null,
+      "modelSha256": null,
+      "completeColdRequestMs": null,
+      "completeWarmRequestP50Ms": null,
+      "completeWarmRequestP95Ms": null,
+      "peakCombinedProcessBytes": null,
+      "qualityScore": null,
+      "blockers": [
+        "No validated local runtime or model files; user confirmed assets absent",
+        "Official GitHub shell download failed DNS"
+      ]
+    },
+    {
+      "model": "Millie-35B-A3B-9GB",
+      "documentedNativeCpuCandidate": true,
+      "executionStatus": "not_run",
+      "runtimeRevision": null,
+      "modelSha256": null,
+      "completeColdRequestMs": null,
+      "completeWarmRequestP50Ms": null,
+      "completeWarmRequestP95Ms": null,
+      "peakCombinedProcessBytes": null,
+      "qualityScore": null,
+      "blockers": [
+        "No validated local runtime or model files; user confirmed assets absent",
+        "Official GitHub shell download failed DNS"
+      ]
+    },
+    {
+      "model": "Millie-35B-A3B-11GB",
+      "documentedNativeCpuCandidate": true,
+      "executionStatus": "not_run",
+      "runtimeRevision": null,
+      "modelSha256": null,
+      "completeColdRequestMs": null,
+      "completeWarmRequestP50Ms": null,
+      "completeWarmRequestP95Ms": null,
+      "peakCombinedProcessBytes": null,
+      "qualityScore": null,
+      "blockers": [
+        "No validated local runtime or model files; user confirmed assets absent",
+        "Official GitHub shell download failed DNS"
+      ]
+    },
+    {
+      "model": "Millie-1.1-35B-A3B-Ternary",
+      "documentedNativeCpuCandidate": true,
+      "executionStatus": "not_run",
+      "runtimeRevision": null,
+      "modelSha256": null,
+      "completeColdRequestMs": null,
+      "completeWarmRequestP50Ms": null,
+      "completeWarmRequestP95Ms": null,
+      "peakCombinedProcessBytes": null,
+      "qualityScore": null,
+      "blockers": [
+        "No validated local runtime or model files; user confirmed assets absent",
+        "Official GitHub shell download failed DNS"
+      ]
+    },
+    {
+      "model": "Millie-2-Ternary",
+      "documentedNativeCpuCandidate": false,
+      "executionStatus": "not_run",
+      "runtimeRevision": null,
+      "modelSha256": null,
+      "completeColdRequestMs": null,
+      "completeWarmRequestP50Ms": null,
+      "completeWarmRequestP95Ms": null,
+      "peakCombinedProcessBytes": null,
+      "qualityScore": null,
+      "blockers": [
+        "No validated local runtime or model files; user confirmed assets absent",
+        "Official GitHub shell download failed DNS",
+        "Official Millie 2 desktop paths require accelerated backends; no documented CPU-only path established"
+      ]
+    },
+    {
+      "model": "Millie-2-Q3",
+      "documentedNativeCpuCandidate": false,
+      "executionStatus": "not_run",
+      "runtimeRevision": null,
+      "modelSha256": null,
+      "completeColdRequestMs": null,
+      "completeWarmRequestP50Ms": null,
+      "completeWarmRequestP95Ms": null,
+      "peakCombinedProcessBytes": null,
+      "qualityScore": null,
+      "blockers": [
+        "No validated local runtime or model files; user confirmed assets absent",
+        "Official GitHub shell download failed DNS",
+        "Official Millie 2 desktop paths require accelerated backends; no documented CPU-only path established"
+      ]
+    }
+  ],
+  "preservedAppSha256": "00e3e2bafcb0714ec46085924142eb3645755784da2eee072ba482f838b0db45",
+  "measurementConclusion": "No Millie inference, complete-request latency, peak model memory or extraction quality was measured. Published storage/phone results are not local measurements."
+}
