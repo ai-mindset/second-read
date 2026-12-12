@@ -4,6 +4,64 @@ The current working version is recorded in [VERSION](../VERSION). Versions and
 checksums below identify measured snapshots; they are historical evidence and do
 not automatically apply to a later version.
 
+## CI review follow-up — 12 December 2026
+
+The full browser harness is now uploaded only on failed, non-cancelled runs;
+small diagnostics remain available on all non-cancelled runs. Native and WASM
+vetting occurs during their existing builds, eliminating duplicate check-only
+compilations while retaining `-vet -warnings-as-errors`.
+
+Actionlint, the native tools build and generated-artifact comparison pass.
+Temporary source probes confirmed that unused-variable vet violations fail both
+the native build and the WASM build invoked by `check`. Product source and HTML
+are unchanged by this follow-up; the full regression evidence below remains the
+11 December run. Hosted execution and required-check setup remain pending.
+
+## CI preparation — 11 December 2026
+
+[GitHub CI](ci.md) now defines native/vet, generated-artifact, synthetic retrieval
+and sandboxed browser gates, with checksum-pinned tools, read-only permissions,
+reviewed action updates and bounded artifact retention. Its first GitHub-hosted
+run and the `main` required-check setting remain pending; local verification does
+not establish that the hosted runner passes.
+
+Local checks pass: **84 application tests and nine tooling tests** with memory
+tracking, both Odin vet checks, Actionlint, generated app/viewer comparisons,
+vendor checksums and the HTML budget. Retrieval remains 96/96 development,
+96/96 held-out and 5/5 selected fictional source checks. Two separate checkout and
+compiler installation directories produced identical WASM/HTML using the
+checksum-verified official compiler archive. A deliberately changed HTML fixture
+was rejected by `check`, then restored.
+
+On Pop!_OS/Linux, sandboxed headless **Google Chrome 159.0.8154.58** passed all
+**21 functional groups** in harness revision `2026-12-11.2`, from 22:28:09.636 to
+22:28:55.975 UTC. This includes actual embedded OCR/WASM, collection/draining,
+proposal selection and explicit approval, model-file validation, source hashes,
+save/reopen/CSV and case isolation. The simulated evidence-file exercise retained
+600 views across 15 documents, sharing 40 images; peak pending source bytes were
+7,950,598 and the file was 19,222,957 bytes. These figures measure the pending
+buffer and synthetic archive, not total browser memory, real disk performance or
+permissions. Initial app screenshots at 1440×1000 and 430×932 were inspected;
+both were readable without horizontal overflow. Full keyboard/accessibility
+inspection remains open.
+
+Verification exposed and corrected absolute paths embedded in WASM, premature
+completion from virtual-time advancement, JSON re-encoding that disagreed with
+the Odin byte budget, and a form input handler that cleared conflicting proposal
+radio selections before their change handler ran. The Review guard now explains
+the paused-review boundary even before a first field is selected. Browser tests
+also now use the current waiting label and explicitly navigate to a previously
+approved field after reopening, which otherwise prioritizes unfinished fields.
+Approval remains explicit and per field.
+
+The regenerated app is 7,940,349 bytes, SHA-256
+`4bb5a65ae9f0ac65f23d4f41747551a83c41eaf34b2a7676c0ddde11574beb98`.
+Synthetic reports, console logs and screenshots remain ignored under
+`reports/local/`. Real screen selection, actual save dialogs, disconnected
+network inspection, target-laptop latency/memory, Windows/macOS and reviewer
+benefit remain unverified. No new live inference or model-quality validation was
+performed for CI; the semantic limitations below still apply.
+
 ## Recorded build: 0.9.0 — 11 December 2026
 
 This recorded build added optional Odin/curl interpretation through the explicitly

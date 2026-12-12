@@ -46,11 +46,10 @@ be reduced for OCR, so check readability and revisit missed content.
   The browser makes no model connections and bundles no model runtime or weights.
   [Ollama setup and workflow](docs/ollama-interpretation.md).
 
-**Verification:** native tests pass with memory tracking;
-build/vet checks pass. Live model probes exposed semantic errors and omissions
-despite valid quotations. Current-build browser checks, real sharing, offline
-network inspection, memory, accessibility, Windows/macOS support and reviewer
-benefit remain open. A lightweight 16 GB CPU-only laptop is the target;
+**Verification:** native tests, build/vet checks and automated Linux browser/OCR
+checks pass. Live model probes exposed semantic errors and omissions despite valid
+quotations. Real sharing, offline network inspection, memory, accessibility,
+Windows/macOS support and reviewer benefit remain open. A lightweight 16 GB CPU-only laptop is the target;
 server inference does not establish that target. [Evidence and open gates](docs/evaluation.md).
 
 ## Development
@@ -69,7 +68,7 @@ odin test tools -out:second-read-tests
 ```
 
 See [architecture](docs/odin-architecture.md), [evaluation/browser checks](docs/evaluation.md),
-and the [laptop checklist](docs/laptop-checklist.csv).
+[CI and required checks](docs/ci.md), and the [laptop checklist](docs/laptop-checklist.csv).
 Original `references/` and local reports stay ignored; neither is needed for ordinary builds.
 
 `VERSION` contains the sole working version as `MAJOR.MINOR.PATCH`. After changing it, rebuild the app
